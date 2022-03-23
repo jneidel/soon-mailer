@@ -1,14 +1,20 @@
 import amqp from "amqplib";
+import { Queue } from ".";
 
 export class Connection {
-  private ip: String;
-  // private port:number;
+  private ip: string;
+  private port: number;
   private _connection: any = undefined;
 
-  constructor( ip: String ) {
-    this.ip = ip;
-    /* , port:number
-    this.port = port; */
+  constructor( providedOptions: object = {} ) {
+    const defaults = {
+      ip  : "127.0.0.1",
+      port: 5672,
+    };
+    const options = Object.assign( defaults, providedOptions );
+
+    this.ip = options.ip;
+    this.port = options.port;
   }
 
   get connection() {
@@ -19,7 +25,11 @@ export class Connection {
   }
 
   async open() {
-    this._connection = await amqp.connect( `amqp://${this.ip}` );
+    this._connection = await amqp.connect( `amqp://${this.ip}:${this.port}` );
+  }
+
+  openQueue( queueName: string ) {
+    return new Queue( this, queueName );
   }
 
   async createChannel() {

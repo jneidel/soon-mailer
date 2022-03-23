@@ -1,16 +1,14 @@
-#!/usr/bin/env node
-
-import EventEmitter from "events";
-
 import { Connection } from ".";
 
 export class Queue {
   connection: Connection;
+  queueName: string;
   private _channel: any = undefined;
   private _controller: Function|undefined = undefined;
 
-  constructor( conn: Connection ) {
+  constructor( conn: Connection, queueName: string ) {
     this.connection = conn;
+    this.queueName = queueName;
   }
 
   async create() {
@@ -33,58 +31,29 @@ export class Queue {
     return this._controller;
   }
 
-  private sendReply( msg: any, result: String ) {
-    const { channel } = this;
-
-    channel.sendToQueue(
-      msg.properties.replyTo,
-      Buffer.from( result ),
-      { correlationId: msg.properties.correlationId }
-    );
-    channel.ack( msg );
-  }
-
-  listen( queueName: String ) {
-    const { channel } = this;
+  listen() {
+    const { channel, queueName } = this;
 
     channel.assertQueue( queueName, {
-      durable: false,
+      durable: true,
     } );
     channel.prefetch( 1 );
     console.log( `Listening to rabbitmq Queue: ${queueName}` );
+
     channel.consume( queueName, async ( msg: any ) => {
       const json = JSON.parse( msg.content.toString( "utf8" ) ); // missing error handling
       console.log( `  ${queueName}: ${JSON.stringify( json )}` );
-      const reply = await this.controller( json );
-      this.sendReply( msg, JSON.stringify( reply ) );
+      this.controller( json );
+      channel.ack( msg );
     } );
   }
 
   async send( destinationQueueName: String, data: any ) {
-    const eventEmitter = new EventEmitter();
-    const correlationId = Math.random().toString() + Math.random().toString() + Math.random().toString();
     const { channel } = this;
 
-    const q = await channel.assertQueue( "", { exclusive: true } );
-
-    channel.consume( q.queue, ( msg: any ) => {
-      if ( msg.properties.correlationId === correlationId ) {
-        const json = JSON.parse( msg.content.toString( "utf8" ) ); // missing error handling
-        eventEmitter.emit( "consumeDone", json );
-      }
-    }, {
-      noAck: true,
-    } );
-
-    channel.sendToQueue(
+    await channel.sendToQueue(
       destinationQueueName,
-      Buffer.from( JSON.stringify( data ) ),
-      {
-        correlationId,
-        replyTo: q.queue,
-      }
+      Buffer.from( JSON.stringify( data ) )
     );
-
-    return new Promise( resolve => eventEmitter.once( "consumeDone", resolve ) );
   }
 }
