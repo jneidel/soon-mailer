@@ -1,0 +1,47 @@
+{
+  "name": "soon-mailer",
+  "repository": "https://git.exozet.com/soon-at-endava/mailer",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "start": "nodemon dist/app.js --ignore src --ignore test --trace-sync-io",
+    "test": "jest",
+    "build": "npm run build-ts",
+    "build-ts": "tsc",
+    "build-webpack": "webpack",
+    "watch": "concurrently -k -n '💻,🔨' 'npm run start' 'npm run watch-build' --prefix name",
+    "watch-build": "tsc -w",
+    "watch-test": "jest --watch",
+    "start-prod": "node dist/app.js",
+    "lint": "eslint --fix --ext .ts src"
+  },
+  "dependencies": {
+    "amqplib": "^0.8.0",
+    "dotenv": "^14.2.0"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.8.2",
+    "@types/jest": "^27.0.3",
+    "@types/node": "^16.11.9",
+    "@typescript-eslint/eslint-plugin": "^5.16.0",
+    "@typescript-eslint/parser": "^5.16.0",
+    "eslint": "^8.11.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-unicorn": "^41.0.1",
+    "jest": "^27.3.1",
+    "ts-jest": "^27.0.7",
+    "ts-node": "^10.4.0",
+    "typescript": "^4.5.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/**/*.test.ts"
+    ],
+    "transform": {
+      "^.+\\.ts$": "ts-jest"
+    }
+  }
+}
