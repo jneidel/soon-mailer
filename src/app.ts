@@ -1,7 +1,11 @@
-import "dotenv/config";
+import { config as loadEnvVars } from "dotenv";
+import path from "path";
 import { Connection as rabbitMq } from "./service/rabbit-mq";
 import { firstContactController, phaseUpdateController } from "./controller";
 import Mailer from "./service/Mailer";
+
+loadEnvVars( { path: path.resolve( __dirname, "../.env" ) } );
+loadEnvVars( { path: path.resolve( __dirname, "../.env.local" ), override: true } );
 
 ( async () => {
   const rabbitMqConnection = new rabbitMq( { ip: process.env.RABBIT_MQ_IP } );

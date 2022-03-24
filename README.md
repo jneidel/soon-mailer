@@ -34,3 +34,8 @@ Notify the applicant of a status update (a change of phase).
   "phaseName": "name of the phase"
 }
 ```
+## Env Variables
+
+See defaults and examples in [`.env`](.env).
+
+To overwrite variables in production add them to `.env.local`.
