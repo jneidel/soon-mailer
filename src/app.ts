@@ -11,7 +11,7 @@ import Mailer from "./service/Mailer";
   const phaseUpdateQueue = rabbitMqConnection.openQueue( process.env.QUEUE_PHASE_UPDATE || "phaseUpdate" );
 
   const mailer = new Mailer( {
-    from: "\"Soon @ Endava\" <no-reply@endava.com>",
+    from: process.env.MAILER_FROM_ADDRESS || `"Soon @ Endava" <no-reply@endava.com>`,
   } );
 
   await Promise.all( [

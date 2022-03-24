@@ -7,7 +7,7 @@ export function firstContactController( mailer: Mailer ) {
   return async ( data: firstContactInputType ) => {
     const validationError = firstContactInputValidator( data );
     if ( validationError !== null ) {
-      console.error( "firstContact validation error:", validationError, "\nFor input data:", data )
+      console.error( "firstContact validation error:", validationError, "\nFor input data:", data );
       return;
     }
 

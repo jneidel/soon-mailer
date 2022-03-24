@@ -14,21 +14,29 @@ export default class Mailer {
     const isProduction = ( process.env.NODE_ENV || "development" ) === "production";
 
     if ( isProduction ) {
-      console.error( "production transporter not configured" );
-      process.exit( 0 );
-    } else {
-      if ( process.env.NODEMAILER_TEST_ACCOUNT_USER ) {
+      const { MAILER_PROD_HOST, MAILER_PROD_PORT, MAILER_PROD_STARTTLS, MAILER_PROD_USER, MAILER_PROD_PASS }: any = process.env;
 
+      nodemailer.createTransport( {
+        host  : MAILER_PROD_HOST,
+        port  : MAILER_PROD_PORT,
+        secure: !MAILER_PROD_STARTTLS,
+        auth  : {
+          user: MAILER_PROD_USER,
+          pass: MAILER_PROD_PASS,
+        },
+      } );
+    } else {
+      const { MAILER_TEST_USER, MAILER_TEST_PASS } = process.env;
+      if ( MAILER_TEST_USER ) {
         this.transporter = nodemailer.createTransport( {
           host: "smtp.ethereal.email",
           port: 587,
           auth: {
-            user: process.env.NODEMAILER_TEST_ACCOUNT_USER,
-            pass: process.env.NODEMAILER_TEST_ACCOUNT_PASS,
+            user: MAILER_TEST_USER,
+            pass: MAILER_TEST_PASS,
           },
         } );
-
-      } else {
+      } else { // use random test account - cant look at mails
         const account = await nodemailer.createTestAccount();
         this.transporter = nodemailer.createTransport( {
           host  : account.smtp.host,
@@ -50,9 +58,9 @@ export default class Mailer {
       mailData );
 
     const sentMail = await this.transporter.sendMail( mailOptions );
-    if ( sentMail.accepted.length !== 1 ) {
-      console.error( "mail sending unsuccessful", sentMail )
-    }
+    if ( sentMail.accepted.length !== 1 )
+      console.error( "mail sending unsuccessful", sentMail );
+
   }
 
   formatEmailAddress( data: firstContactInputType|phaseUpdateInputType ) {

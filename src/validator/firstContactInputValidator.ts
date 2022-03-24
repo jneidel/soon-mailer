@@ -11,7 +11,7 @@ export function firstContactInputValidator( data: firstContactInputType ) {
 
   if ( !data.email )
     return "missing email";
-  if ( !data.email.match("@.+\.") )
+  if ( !data.email.match( /@.+\./ ) )
     return "not a valid email";
 
   return null;

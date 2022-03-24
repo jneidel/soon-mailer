@@ -7,7 +7,7 @@ export function phaseUpdateController( mailer: Mailer ) {
   return async ( data: phaseUpdateInputType ) => {
     const validationError = phaseUpdateInputValidator( data );
     if ( validationError !== null ) {
-      console.error( "phaseUpdate validation error:", validationError, "\nFor input data:", data )
+      console.error( "phaseUpdate validation error:", validationError, "\nFor input data:", data );
       return;
     }
 
