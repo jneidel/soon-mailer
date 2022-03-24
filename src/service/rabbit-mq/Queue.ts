@@ -43,7 +43,7 @@ export class Queue {
     channel.consume( queueName, async ( msg: any ) => {
       const json = JSON.parse( msg.content.toString( "utf8" ) ); // missing error handling
       console.log( `  ${queueName}: ${JSON.stringify( json )}` );
-      this.controller( json );
+      await this.controller( json );
       channel.ack( msg );
     } );
   }

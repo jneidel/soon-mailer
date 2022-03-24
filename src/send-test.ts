@@ -5,15 +5,31 @@ import * as rabbitMq from "./service/rabbit-mq";
   const rabbitMqConnection = new rabbitMq.Connection( { ip: process.env.RABBIT_MQ_IP } );
   await rabbitMqConnection.open();
 
-  const queueName = process.env.QUEUE_FIRST_CONTACT || "firstContact";
-  const queue = rabbitMqConnection.openQueue( queueName );
+  let queueToTest: string;
+  queueToTest = "stop bothering me eslint and ts";
+
+  // queueToTest = "firstContact";
+  queueToTest = "phaseUpdate";
+
+  const queue = rabbitMqConnection.openQueue( queueToTest );
   await queue.create();
 
-  const req: any = {
-    "test": "ok",
+  const firstContactData: any = {
+    email    : "uff@jneidel.com",
+    uuid     : "1eca9e96-7020-6088-a06e-d7f3fd8298ad",
+    firstName: "Jonathan",
+    lastName : "Neidel",
   };
 
-  await queue.send( queueName, req );
+  const phaseUpdateData: any = {
+    email    : "uff@jneidel.com",
+    uuid     : "1eca9e96-7020-6088-a06e-d7f3fd8298ad",
+    firstName: "Jonathan",
+    lastName : "Neidel",
+    phaseName: "Applied",
+  };
+
+  await queue.send( queueToTest, queueToTest == "firstContact" ? firstContactData : phaseUpdateData );
 
   setTimeout( () => {
     process.exit( 0 );
