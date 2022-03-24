@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import { mailDataType } from "../type";
 import { firstContactInputType, phaseUpdateInputType } from "../type";
+import { error } from "./Logger";
 
 export default class Mailer {
   private transporter: any;
@@ -59,7 +60,7 @@ export default class Mailer {
 
     const sentMail = await this.transporter.sendMail( mailOptions );
     if ( sentMail.accepted.length !== 1 )
-      console.error( "mail sending unsuccessful", sentMail );
+      error( "mail sending unsuccessful", sentMail );
 
   }
 

@@ -1,4 +1,5 @@
 import { Connection } from ".";
+import { info, error } from "../Logger";
 
 export class Queue {
   connection: Connection;
@@ -38,11 +39,17 @@ export class Queue {
       durable: true,
     } );
     channel.prefetch( 1 );
-    console.log( `Listening to rabbitmq Queue: ${queueName}` );
+    info( `Listening to rabbitmq Queue: ${queueName}` );
 
     channel.consume( queueName, async ( msg: any ) => {
-      const json = JSON.parse( msg.content.toString( "utf8" ) ); // missing error handling
-      console.log( `  ${queueName}: ${JSON.stringify( json )}` );
+      try {
+        var messageContent = msg.content.toString( "utf8" );
+        var json = JSON.parse( messageContent );
+      } catch ( err: any ) {
+        error( "Invalid json content:", err, `\nFor message: ${messageContent}` );
+      }
+
+      info( `${queueName}: ${JSON.stringify( json )}` );
       await this.controller( json );
       channel.ack( msg );
     } );

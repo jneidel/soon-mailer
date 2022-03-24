@@ -3,9 +3,11 @@ import path from "path";
 import { Connection as rabbitMq } from "./service/rabbit-mq";
 import { firstContactController, phaseUpdateController } from "./controller";
 import Mailer from "./service/Mailer";
+import { info, error } from "./service/Logger";
 
 loadEnvVars( { path: path.resolve( __dirname, "../.env" ) } );
 loadEnvVars( { path: path.resolve( __dirname, "../.env.local" ), override: true } );
+info( `Starting app in NODE_ENV=${  process.env.NODE_ENV}` );
 
 ( async () => {
   const rabbitMqConnection = new rabbitMq( { ip: process.env.RABBIT_MQ_IP } );
@@ -29,4 +31,4 @@ loadEnvVars( { path: path.resolve( __dirname, "../.env.local" ), override: true 
 
   phaseUpdateQueue.setController( phaseUpdateController( mailer ) );
   phaseUpdateQueue.listen();
-} )().catch( console.error );
+} )().catch( error );
