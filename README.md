@@ -2,6 +2,8 @@
 
 > Microservice to process message queues for sending mail
 
+[![Docker Image Version](https://img.shields.io/docker/v/jneidel/soon-mailer?style=flat-square&label=docker&nbsp;image)](https://hub.docker.com/r/jneidel/soon-mailer/tags)
+
 ## Queues
 
 ### firstContact
@@ -39,3 +41,13 @@ Notify the applicant of a status update (a change of phase).
 See defaults and examples in [`.env`](.env).
 
 To overwrite variables in production add them to `.env.local`.
+
+## Mail testing
+
+Send testing mails can be viewed through [ethereal.email](https://ethereal.email/messages).
+The credentials can be found in [.env](.env).
+
+## Logs
+
+The logs can be found in `logs` as `combined.log` for everything and `error.log`
+for just errors.
