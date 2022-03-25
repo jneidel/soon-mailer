@@ -17,7 +17,7 @@ export default class Mailer {
     if ( isProduction ) {
       const { MAILER_PROD_HOST, MAILER_PROD_PORT, MAILER_PROD_STARTTLS, MAILER_PROD_USER, MAILER_PROD_PASS }: any = process.env;
 
-      nodemailer.createTransport( {
+      this.transporter = nodemailer.createTransport( {
         host  : MAILER_PROD_HOST,
         port  : MAILER_PROD_PORT,
         secure: !MAILER_PROD_STARTTLS,
