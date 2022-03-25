@@ -16,17 +16,13 @@ export const Logger = createLogger( {
   transports: [
     new transports.File( { filename: errorLogPath, level: "error" } ), // only errors
     new transports.File( { filename: combinedLogPath } ), // all logs
+    new transports.Console( {
+      format: format.combine(
+        format.colorize(),
+        format.simple()
+      ),
+    } ),
   ],
 } );
 
-if ( process.env.NODE_ENV !== "production" ) {
-  Logger.add( new transports.Console( {
-    format: format.combine(
-      format.colorize(),
-      format.simple()
-    ),
-  } ) );
-}
-
-export const { info } = Logger;
-export const { error } = Logger;
+export const { info, error } = Logger;
