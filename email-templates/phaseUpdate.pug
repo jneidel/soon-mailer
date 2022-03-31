@@ -1,4 +1,6 @@
 head
+  link(href="http://mozilla.github.io/foundation-icons/assets/foundation-icons.css" type="text/css" rel="stylesheet")
+
   style.
     body {
       margin-top: 30px;
@@ -34,8 +36,17 @@ head
       padding-bottom: 10px;
       text-transform: uppercase;
     }
+    
+    .footer {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: space-between;
+      background-color: black;
+      align-items: center;
+      padding: 10px 20px;
+    }
 
-    a {
+    .app-link {
       text-decoration: none;
       color: #DE411B;
       border-radius: 15px;
@@ -44,12 +55,12 @@ head
       padding-left: 15px;
     }
 
-    a:before {
+    .app-link:before {
       content: "";
       width: 0;
       height: 0;
       left: 4px;
-      top: 6px;
+      top: 5px;
       position: absolute;
       border-top: 3px solid transparent;
       border-left: 6px solid #DE411B;
@@ -70,6 +81,16 @@ head
       justify-content: center;
     }
 
+    .footer-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    img {
+      margin: 0 5px;
+    }
+
     @keyframes mymove {
       0%, 100% {left: 0px;}
       50% {left: 3px;}
@@ -77,9 +98,23 @@ head
 
 body
   h1 Dear #{firstName} #{lastName},
-  h2 thank you for your interest of being a family member in endava.
+  h2 thank you for your interest in being a member of the Endava family!
   p your application status has changed to:
   p.phase #{phaseName}
   p click here to review your application to Endava 
-    a(href="https://127.0.0.1:8000/applicants/#{uuid}")  My Aplication Progress!
-  img(src='https://www.endava.com/-/media/EndavaDigital/Endava/Images/SVG/logo-svg.ashx' alt='endava-logo' width="100px" height="100px")
+    a.app-link(href="https://127.0.0.1:8000/applicants/#{uuid}")  My Aplication Progress!
+  div.footer
+    div.footer-wrapper
+      a(href='https://www.endava.com/en' target='_blank')
+        img(src='https://storage-thumbnails.bananatag.com/images/wZpt2L/fb820c76a1d6c1b7349813a419c9c3fc.png' alt='endava-logo' width="100%" height="auto")     
+    div.footer-wrapper   
+      a(href='https://twitter.com/endava' target='_blank')
+        img(src='https://img.icons8.com/ios-filled/50/b8b8b8/twitter.png' alt='twitter' width="20px" height="20px")
+      a(href='https://www.facebook.com/endava' target='_blank')
+        img(src="https://img.icons8.com/ios-filled/50/b8b8b8/facebook-new.png" alt='facebook' width="20px" height="20px")
+      a(href='https://www.youtube.com/EndavaTV' target='_blank')
+        img(src='https://img.icons8.com/ios-filled/50/b8b8b8/youtube-play.png' alt='youtube' width="25px" height="25px")
+      a(href='https://www.linkedin.com/company/endava' target='_blank')
+        img(src='https://img.icons8.com/ios-filled/50/b8b8b8/linkedin-2--v1.png' alt='linkedin' width="20px" height="20px")
+      a(href='https://www.instagram.com/endava/' target='_blank')
+        img(src='https://img.icons8.com/ios-filled/50/b8b8b8/instagram.png' alt='instagram' width="20px" height="20px")
