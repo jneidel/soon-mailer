@@ -51,3 +51,7 @@ The credentials can be found in [.env](.env).
 
 The logs can be found in `logs` as `combined.log` for everything and `error.log`
 for just errors.
+
+## Attribution
+
+Social icons by [Icon8](https://icons8.com)
