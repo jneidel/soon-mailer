@@ -94,7 +94,7 @@ body
   p Your application status has changed to:
   p.phase #{phaseName}
   p Review your Endava application:
-    a.app-link(href="https://127.0.0.1:8000/applicants/#{uuid}") Application status
+    a.app-link(href=`${baseUrl}/applicants/${uuid}`) Application status
   div.footer
     div.footer-wrapper
       a(href='https://www.endava.com' target='_blank')
