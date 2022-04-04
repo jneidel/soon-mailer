@@ -8,8 +8,8 @@ import * as rabbitMq from "./service/rabbit-mq";
   let queueToTest: string;
   queueToTest = "stop bothering me eslint and ts";
 
-  // queueToTest = "firstContact";
-  queueToTest = "phaseUpdate";
+  queueToTest = "firstContact";
+  // queueToTest = "phaseUpdate";
 
   const queue = rabbitMqConnection.openQueue( queueToTest );
   await queue.create();

@@ -1,0 +1,70 @@
+head
+  meta( charset="UTF-8" )
+  block styles
+  style.
+    body {
+      margin-top: 30px;
+      max-width: 557px;
+      font-weight: 600;
+    }
+
+    p {
+      color: black;
+    }
+    p:first-of-type {
+      text-align: center;
+      margin: auto;
+    }
+    p:last-of-type {
+      border-bottom: 1px dashed lightgray;
+      padding-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-weight: 600;
+      font-size: 15px;
+      color:  #DE411B;
+      border-bottom: 1px dashed lightgray;
+      max-width: 557px;
+      padding-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: space-between;
+      background-color: black;
+      align-items: center;
+      padding: 10px 20px;
+    }
+    .footer-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    img.social {
+      margin: 0 5px;
+    }
+
+body
+  block main
+  div.footer
+    div.footer-wrapper
+      a(href='https://www.endava.com' target='_blank')
+        img(src='https://storage-thumbnails.bananatag.com/images/wZpt2L/fb820c76a1d6c1b7349813a419c9c3fc.png' alt='endava-logo' width="100%" height="auto")
+    div.footer-wrapper
+      a(href='https://twitter.com/endava' target='_blank')
+        img.social(src='https://img.icons8.com/ios-filled/50/b8b8b8/twitter.png' alt='twitter' width="20px" height="20px")
+      a(href='https://www.facebook.com/endava' target='_blank')
+        img.social(src="https://img.icons8.com/ios-filled/50/b8b8b8/facebook-new.png" alt='facebook' width="20px" height="20px")
+      a(href='https://www.youtube.com/EndavaTV' target='_blank')
+        img.social(src='https://img.icons8.com/ios-filled/50/b8b8b8/youtube-play.png' alt='youtube' width="25px" height="25px")
+      a(href='https://www.linkedin.com/company/endava' target='_blank')
+        img.social(src='https://img.icons8.com/ios-filled/50/b8b8b8/linkedin-2--v1.png' alt='linkedin' width="20px" height="20px")
+      a(href='https://www.instagram.com/endava/' target='_blank')
+        img.social(src='https://img.icons8.com/ios-filled/50/b8b8b8/instagram.png' alt='instagram' width="20px" height="20px")

@@ -8,7 +8,7 @@ export function firstContactTemplate( data: firstContactInputType ) {
 
   return {
     subject: "Soon @ Endava",
-    text   : renderFirstContactHtml( data ),
-    html   : renderFirstContactText( data ),
+    html   : renderFirstContactHtml( data ),
+    text   : renderFirstContactText( data ),
   };
 }

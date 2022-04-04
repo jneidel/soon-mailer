@@ -1,2 +1,9 @@
-p Hi #{firstName} #{lastName}
-p You can access your applications status <a href="https://127.0.0.1:8000/applicants/#{uuid}">here</a>.
+extends base
+
+block styles
+  style.
+
+
+block main
+  h1 Welcome #{firstName} #{lastName},
+  a(href=`${baseUrl}/applicants/${uuid}`) Application status
