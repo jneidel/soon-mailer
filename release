@@ -29,6 +29,8 @@ case $ans in
   *) echo exiting; exit 1;;
 esac
 printf "Incrementing to version: \033[1;32m%s\033[0m\n" $NEW_VERSION
+sed "s|\"version\": \"$VERSION\"|\"version\": \"$NEW_VERSION\"|" package.json >/tmp/package.json
+mv /tmp/package.json package.json # because bsd version of sed has no '-i'
 
 docker build . -t $REPO:latest
 docker push $REPO:latest

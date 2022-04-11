@@ -21,12 +21,6 @@ COPY --from=build $DIR/dist dist
 COPY --from=build $DIR/package.json .
 COPY --from=build $DIR/email-templates email-templates
 
-ENV NODE_ENV=production \
-  RABBIT_MQ_IP=host.docker.internal \
-  MAILER_PROD_HOST=smtp.ethereal.email \
-  MAILER_PROD_PORT=587 \
-  MAILER_PROD_STARTTLS=true \
-  MAILER_PROD_USER=fidel.runolfsson36@ethereal.email \
-  MAILER_PROD_PASS=8WZKYzJhxSApUpNcra
+ENV NODE_ENV=production
 
 CMD npm run start-prod

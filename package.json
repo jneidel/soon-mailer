@@ -1,7 +1,7 @@
 {
   "name": "soon-mailer",
   "repository": "https://git.exozet.com/soon-at-endava/mailer",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "engines": {
     "node": ">=16"
   },
@@ -15,7 +15,8 @@
     "watch-build": "tsc -w",
     "watch-test": "jest --watch",
     "start-prod": "node dist/app.js",
-    "lint": "eslint --fix --ext .ts src"
+    "lint": "eslint --fix --ext .ts src",
+    "docker": "docker build . -t jneidel/soon-mailer:testing"
   },
   "dependencies": {
     "amqplib": "^0.8.0",

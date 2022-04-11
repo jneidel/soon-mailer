@@ -40,7 +40,8 @@ Notify the applicant of a status update (a change of phase).
 
 See defaults and examples in [`.env`](.env).
 
-To overwrite variables in production add them to `.env.local`.
+To overwrite variables in production add them to `.env.local` or pass them to
+the docker container.
 
 ## Mail testing
 
