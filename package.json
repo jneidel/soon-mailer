@@ -1,7 +1,7 @@
 {
   "name": "soon-mailer",
   "repository": "https://git.exozet.com/soon-at-endava/mailer",
-  "version": "0.0.4",
+  "version": "1.0.0",
   "engines": {
     "node": ">=16"
   },
