@@ -7,7 +7,7 @@ export function firstContactTemplate( data: firstContactInputType ) {
   } );
 
   return {
-    subject: "Soon @ Endava",
+    subject: "Welcome to your Endava application process",
     html   : renderFirstContactHtml( data ),
     text   : renderFirstContactText( data ),
   };
