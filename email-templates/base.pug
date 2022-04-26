@@ -17,7 +17,7 @@ head
       margin: auto;
     }
     p:last-of-type {
-      border-bottom: 1px dashed gray;
+      border-bottom: 1px dashed lightgray;
       padding-bottom: 10px;
     }
 
@@ -79,6 +79,8 @@ head
 body
   block main
   div.footer
+    div.footer-wrapper
+        a(href=`${baseUrl}/${uuid}/unsubscribe` target='_blank' style="font-size:8px;color:#b8b8b8;padding-top: 15px;padding-bottom: 10px") Unsubscribe
     div.footer-wrapper
       a(href='https://www.endava.com' target='_blank')
         img(src='https://storage-thumbnails.bananatag.com/images/wZpt2L/fb820c76a1d6c1b7349813a419c9c3fc.png' alt='endava-logo' width="100%" height="auto")
