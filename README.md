@@ -2,7 +2,7 @@
 
 > Microservice to process message queues for sending mail
 
-[![Docker Image Version](https://img.shields.io/docker/v/jneidel/soon-mailer?style=flat-square&label=docker&nbsp;image)](https://hub.docker.com/r/jneidel/soon-mailer/tags)
+[![Docker Image Version](https://img.shields.io/docker/v/jneidel/soon-mailer?style=flat-square&label=docker%20image)](https://hub.docker.com/r/jneidel/soon-mailer/tags)
 
 ## Queues
 
