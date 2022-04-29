@@ -26,7 +26,7 @@ import * as rabbitMq from "./service/rabbit-mq";
     uuid     : "1eca9e96-7020-6088-a06e-d7f3fd8298ad",
     firstName: "Jonathan",
     lastName : "Neidel",
-    phaseName: "Applied",
+    phaseName: "Technical Interview Passed",
   };
 
   await queue.send( queueToTest, queueToTest == "firstContact" ? firstContactData : phaseUpdateData );
