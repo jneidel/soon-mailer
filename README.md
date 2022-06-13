@@ -21,6 +21,9 @@ Send the applicant a first contact mail.
 }
 ```
 
+The name of this queue can be configured through the `QUEUE_FIRST_CONTACT`
+environmental variable.
+
 ### phaseUpdate
 
 Notify the applicant of a status update (a change of phase).
@@ -36,6 +39,10 @@ Notify the applicant of a status update (a change of phase).
   "phaseName": "name of the phase"
 }
 ```
+
+The name of this queue can be configured through the `QUEUE_PHASE_UPDATE`
+environmental variable.
+
 ## Env Variables
 
 See defaults and examples in [`.env`](.env).
@@ -43,28 +50,38 @@ See defaults and examples in [`.env`](.env).
 To overwrite variables in production add them to `.env.local` or pass them to
 the docker container.
 
-## Mail testing
-
-Send testing mails can be viewed through [ethereal.email](https://ethereal.email/messages).
-The credentials can be found in [.env](.env).
-
 ## Logs
 
 The logs can be found in `logs` as `combined.log` for everything and `error.log`
 for just errors.
 
-##In the mailer repo:
+## Development
 
-`npm install`
-`npm run watch`
+### Install
 
-##To register your changes in the template
+```sh
+npm install
+```
 
-`npm run build`
+### Build the project
 
-##To trigger the sending of mails
+To build or rebuild the templates:
 
-`node dist/send-test.js`
+```sh
+npm run build
+```
+
+Continuously:
+
+```sh
+npm run watch
+```
+
+Send a test email into the queue:
+
+```sh
+node dist/send-test.js
+```
 
 ## Attribution
 
