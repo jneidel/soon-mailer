@@ -3,14 +3,19 @@ import path from "path";
 
 const templatesDirectoryPath = path.resolve( __dirname, "../..", "email-templates" );
 
-const firstContactHtmlTemplatePath = path.resolve( templatesDirectoryPath, "firstContact.pug" );
-const firstContactTextTemplatePath =  path.resolve( templatesDirectoryPath, "firstContact.txt.pug" );
+const templatesNames = [
+  "firstContact",
+  "phaseUpdate",
+  "passwordReset",
+];
+export const renderTemplates = templatesNames.map( name => {
+  const htmlPath = path.resolve( templatesDirectoryPath, `${name}.pug` );
+  const textPath = path.resolve( templatesDirectoryPath, `${name}.pug` );
 
-export const renderFirstContactHtml = pug.compileFile( firstContactHtmlTemplatePath );
-export const renderFirstContactText = pug.compileFile( firstContactTextTemplatePath );
-
-const phaseUpdateHtmlTemplatePath = path.resolve( templatesDirectoryPath, "phaseUpdate.pug" );
-const phaseUpdateTextTemplatePath =  path.resolve( templatesDirectoryPath, "phaseUpdate.txt.pug" );
-
-export const renderPhaseUpdateHtml = pug.compileFile( phaseUpdateHtmlTemplatePath );
-export const renderPhaseUpdateText = pug.compileFile( phaseUpdateTextTemplatePath );
+  return {
+    [name]: {
+      html: pug.compileFile( htmlPath ),
+      text: pug.compileFile( textPath ),
+    },
+  };
+} ).reduce( ( acc, cur ) => Object.assign( acc, cur ), {} );

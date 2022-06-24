@@ -1,5 +1,6 @@
 import { firstContactInputType } from "../type";
-import { renderFirstContactHtml, renderFirstContactText } from ".";
+import { renderTemplates } from ".";
+const render = renderTemplates.firstContact;
 
 export function firstContactTemplate( data: firstContactInputType ) {
   data = Object.assign( data, {
@@ -8,7 +9,7 @@ export function firstContactTemplate( data: firstContactInputType ) {
 
   return {
     subject: "Welcome to your Endava application process",
-    html   : renderFirstContactHtml( data ),
-    text   : renderFirstContactText( data ),
+    html   : render.html( data ),
+    text   : render.text( data ),
   };
 }
