@@ -1,7 +1,7 @@
 import { config as loadEnvVars } from "dotenv";
 import path from "path";
 import { Connection as rabbitMq } from "./service/rabbit-mq";
-import { firstContactController, phaseUpdateController } from "./controller";
+import { firstContactController, phaseUpdateController, passwordResetController } from "./controller";
 import Mailer from "./service/Mailer";
 import { info, error } from "./service/Logger";
 
@@ -19,15 +19,17 @@ process.on( "unhandledRejection", ( reason, p ) => {
 
   const firstContactQueue = rabbitMqConnection.openQueue( process.env.QUEUE_FIRST_CONTACT || "firstContact" );
   const phaseUpdateQueue = rabbitMqConnection.openQueue( process.env.QUEUE_PHASE_UPDATE || "phaseUpdate" );
+  const passwordResetQueue = rabbitMqConnection.openQueue( process.env.QUEUE_PASSWORD_RESET || "passwordReset" );
 
   const mailer = new Mailer( {
     from: process.env.MAILER_FROM_ADDRESS || `"Soon @ Endava" <no-reply@endava.com>`,
   } );
 
   await Promise.all( [
+    mailer.create(),
     firstContactQueue.create(),
     phaseUpdateQueue.create(),
-    mailer.create(),
+    passwordResetQueue.create(),
   ] );
 
   firstContactQueue.setController( firstContactController( mailer ) );
@@ -35,4 +37,7 @@ process.on( "unhandledRejection", ( reason, p ) => {
 
   phaseUpdateQueue.setController( phaseUpdateController( mailer ) );
   phaseUpdateQueue.listen();
+
+  passwordResetQueue.setController( passwordResetController( mailer ) );
+  passwordResetQueue.listen();
 } )().catch( error );

@@ -8,8 +8,9 @@ import * as rabbitMq from "./service/rabbit-mq";
   let queueToTest: string;
   queueToTest = "stop bothering me eslint and ts";
 
-  queueToTest = "first-contact";
+  // queueToTest = "first-contact";
   // queueToTest = "phase-update";
+  queueToTest = "reset-user-password";
 
   const queue = rabbitMqConnection.openQueue( queueToTest );
   await queue.create();
@@ -29,7 +30,27 @@ import * as rabbitMq from "./service/rabbit-mq";
     phaseName: "Technical Interview Passed",
   };
 
-  await queue.send( queueToTest, queueToTest == "firstContact" ? firstContactData : phaseUpdateData );
+  const passwordResetData: any = {
+    email   : "test@jneidel.com",
+    username: "jneidel",
+    url     : "https://git.exozet.com/soon-at-endava/soon-at-endava",
+  };
+
+  let sendPromise: any;
+  switch ( queueToTest ) {
+    case "first-contact":
+      sendPromise = queue.send( queueToTest, firstContactData );
+      break;
+    case "phase-update":
+      sendPromise = queue.send( queueToTest, phaseUpdateData );
+      break;
+    case "reset-user-password":
+      sendPromise = queue.send( queueToTest, passwordResetData );
+      break;
+  }
+  sendPromise
+    .then( () => console.log( `message put into queue: ${  queueToTest}` ) )
+    .catch( () => console.log( "putting message into queue failed" ) );
 
   setTimeout( () => {
     process.exit( 0 );
