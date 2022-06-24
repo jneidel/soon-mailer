@@ -15,15 +15,15 @@ export default class Mailer {
     const isProduction = ( process.env.NODE_ENV || "development" ) === "production";
 
     if ( isProduction ) {
-      const { MAILER_PROD_HOST, MAILER_PROD_PORT, MAILER_PROD_STARTTLS, MAILER_PROD_USER, MAILER_PROD_PASS }: any = process.env;
+      const { MAILER_HOST, MAILER_PORT, MAILER_STARTTLS, MAILER_USER, MAILER_PASS }: any = process.env;
 
       this.transporter = nodemailer.createTransport( {
-        host  : MAILER_PROD_HOST,
-        port  : MAILER_PROD_PORT,
-        secure: !MAILER_PROD_STARTTLS,
+        host  : MAILER_HOST,
+        port  : MAILER_PORT,
+        secure: !MAILER_STARTTLS,
         auth  : {
-          user: MAILER_PROD_USER,
-          pass: MAILER_PROD_PASS,
+          user: MAILER_USER,
+          pass: MAILER_PASS,
         },
       } );
     } else {
