@@ -6,7 +6,7 @@
     "node": ">=16"
   },
   "scripts": {
-    "start": "nodemon dist/app.js --ignore src --ignore test --trace-sync-io",
+    "start": "nodemon dist/app.js --ext js,pug --ignore src --ignore test --trace-sync-io",
     "test": "jest",
     "build": "npm run build-ts",
     "build-ts": "tsc",
