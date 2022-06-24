@@ -13,7 +13,7 @@ export function firstContactController( mailer: Mailer ) {
     }
 
     await mailer.send(
-      mailer.formatEmailAddress( data ),
+      mailer.formatEmailAddressFirstLast( data ),
       firstContactTemplate( data )
     );
   };

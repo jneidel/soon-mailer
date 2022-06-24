@@ -13,7 +13,7 @@ export function phaseUpdateController( mailer: Mailer ) {
     }
 
     await mailer.send(
-      mailer.formatEmailAddress( data ),
+      mailer.formatEmailAddressFirstLast( data ),
       phaseUpdateTemplate( data )
     );
   };

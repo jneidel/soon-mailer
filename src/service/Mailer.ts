@@ -1,6 +1,5 @@
 import nodemailer from "nodemailer";
 import { mailDataType } from "../type";
-import { firstContactInputType, phaseUpdateInputType } from "../type";
 import { error } from "./Logger";
 
 export default class Mailer {
@@ -64,7 +63,17 @@ export default class Mailer {
 
   }
 
-  formatEmailAddress( data: firstContactInputType|phaseUpdateInputType ) {
+  formatEmailAddressFirstLast( data: {
+  firstName: string;
+  lastName: string;
+  email: string;
+} ) {
     return `"${data.firstName} ${data.lastName}" ${data.email}`;
+  }
+  formatEmailAddressUsername( data: {
+  username: string;
+  email: string;
+} ) {
+    return `"${data.username}" ${data.email}`;
   }
 }
