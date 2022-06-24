@@ -44,12 +44,13 @@ export class Queue {
     channel.consume( queueName, async ( msg: any ) => {
       try {
         var messageContent = msg.content.toString( "utf8" );
+        info( `${queueName}: received raw message: ${messageContent}` );
         var json = JSON.parse( messageContent );
       } catch ( err: any ) {
         error( "Invalid json content:", err, `\nFor message: ${messageContent}` );
       }
 
-      info( `${queueName}: ${JSON.stringify( json )}` );
+      info( `${queueName}: received parsed json: ${JSON.stringify( json )}` );
       await this.controller( json );
       channel.ack( msg );
     } );
