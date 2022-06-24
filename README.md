@@ -6,7 +6,7 @@
 
 ## Queues
 
-### firstContact
+### `QUEUE_FIRST_CONTACT`
 
 Send the applicant a first contact mail.
 
@@ -24,7 +24,7 @@ Send the applicant a first contact mail.
 The name of this queue can be configured through the `QUEUE_FIRST_CONTACT`
 environmental variable.
 
-### phaseUpdate
+### `QUEUE_PHASE_UPDATE`
 
 Notify the applicant of a status update (a change of phase).
 
@@ -41,6 +41,23 @@ Notify the applicant of a status update (a change of phase).
 ```
 
 The name of this queue can be configured through the `QUEUE_PHASE_UPDATE`
+environmental variable.
+
+### `QUEUE_PASSWORD_RESET`
+
+Send a password reset url to a user that who has forgotten their password.
+
+**Input:**
+
+```json
+{
+  "email": "users email address",
+  "username": "name of the user",
+  "url": "password reset url, as full url"
+}
+```
+
+The name of this queue can be configured through the `QUEUE_PASSWORD_RESET`
 environmental variable.
 
 ## Env Variables
