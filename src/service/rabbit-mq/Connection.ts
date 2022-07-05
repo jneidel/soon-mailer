@@ -4,19 +4,11 @@ import RetryIntervalGenerator from "./RetryIntervalGenerator";
 import { info, error } from "../Logger";
 
 export class Connection {
-  private ip: string;
-  private port: number;
+  private connectionString: string;
   private _connection: any;
 
-  constructor( providedOptions: object = {} ) {
-    const defaults = {
-      ip  : "127.0.0.1",
-      port: 5672,
-    };
-    const options = Object.assign( defaults, providedOptions );
-
-    this.ip = options.ip;
-    this.port = options.port;
+  constructor( connectionString = "127.0.0.1:5672" ) {
+    this.connectionString = connectionString;
   }
 
   get connection() {
@@ -28,7 +20,7 @@ export class Connection {
 
   private retryIntervalGenerator: Generator = RetryIntervalGenerator(); // eslint-disable-line no-undef
   async open() {
-    const connect = async () => amqp.connect( `amqp://${this.ip}:${this.port}` );
+    const connect = async () => amqp.connect( `amqp://${this.connectionString}` );
 
     let connection: undefined|Error|any;
     do {

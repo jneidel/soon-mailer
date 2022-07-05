@@ -14,7 +14,7 @@ process.on( "unhandledRejection", ( reason, p ) => {
 } );
 
 ( async () => {
-  const rabbitMqConnection = new rabbitMq( { ip: process.env.RABBIT_MQ_IP } );
+  const rabbitMqConnection = new rabbitMq( process.env.RABBIT_MQ_CONNECTION );
   await rabbitMqConnection.open();
 
   const firstContactQueue = rabbitMqConnection.openQueue( process.env.QUEUE_FIRST_CONTACT || "firstContact" );

@@ -2,7 +2,7 @@ import "dotenv/config";
 import * as rabbitMq from "./service/rabbit-mq";
 
 ( async () => {
-  const rabbitMqConnection = new rabbitMq.Connection( { ip: process.env.RABBIT_MQ_IP } );
+  const rabbitMqConnection = new rabbitMq.Connection( process.env.RABBIT_MQ_CONNECTION );
   await rabbitMqConnection.open();
 
   let queueToTest: string;
