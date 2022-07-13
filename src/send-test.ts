@@ -9,8 +9,8 @@ import * as rabbitMq from "./service/rabbit-mq";
   queueToTest = "stop bothering me eslint and ts";
 
   // queueToTest = "first-contact";
-  // queueToTest = "phase-update";
-  queueToTest = "reset-user-password";
+  queueToTest = "phase-update";
+  // queueToTest = "reset-user-password";
 
   const queue = rabbitMqConnection.openQueue( queueToTest );
   await queue.create();

@@ -9,8 +9,8 @@ loadEnvVars( { path: path.resolve( __dirname, "../.env" ) } );
 loadEnvVars( { path: path.resolve( __dirname, "../.env.local" ), override: true } );
 info( `Starting app in NODE_ENV=${  process.env.NODE_ENV}` );
 
-process.on( "unhandledRejection", ( reason, p ) => {
-  error( `Unhandled promise: ${reason}` );
+process.on( "unhandledRejection", reason => {
+  error( "Unhandled promise:", reason );
 } );
 
 ( async () => {
