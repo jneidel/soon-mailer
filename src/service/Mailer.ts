@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { mailDataType } from "../type";
-import { error } from "./Logger";
+import { info, error } from "./Logger";
 
 export default class Mailer {
   private transporter: any;
@@ -15,6 +15,7 @@ export default class Mailer {
 
     if ( isProduction ) {
       const { MAILER_HOST, MAILER_PORT, MAILER_STARTTLS, MAILER_USER, MAILER_PASS }: any = process.env;
+      info( "smtp", `connection: ${MAILER_HOST}:${MAILER_PORT}@${MAILER_USER} (STARTTLS: ${!MAILER_STARTTLS})` );
 
       this.transporter = nodemailer.createTransport( {
         host  : MAILER_HOST,
@@ -49,6 +50,13 @@ export default class Mailer {
         } );
       }
     }
+
+    this.transporter.verify()
+      .then( () => {
+        info( "smtp", "connected" );
+      } ).catch( err => {
+        error( "smtp", "Could not connect to SMTP server", err ) ;
+      } );
   }
 
   async send( email: string, mailData: mailDataType ) {
@@ -59,7 +67,7 @@ export default class Mailer {
 
     const sentMail = await this.transporter.sendMail( mailOptions );
     if ( sentMail.accepted.length !== 1 )
-      error( "mail sending unsuccessful", sentMail );
+      error( "smtp", "sending unsuccessful", sentMail );
 
   }
 

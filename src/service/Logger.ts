@@ -1,5 +1,6 @@
 import path from "path";
 import { createLogger, format, transports } from "winston";
+import chalk from "chalk";
 
 const logsDirectory = path.resolve( __dirname, "../../logs" );
 const errorLogPath = path.resolve( logsDirectory, "error.log" );
@@ -25,4 +26,36 @@ export const Logger = createLogger( {
   ],
 } );
 
-export const { info, error } = Logger;
+function handleTag( tag: string|null ) {
+  switch ( tag ) {
+    case "rabbitmq":
+      return `${chalk.bgYellow.black( "[rabbitmq]" )  } `;
+    case "smtp":
+      return `${chalk.bgBlue.white( "[SMTP]" )  } `;
+    case null:
+      return "";
+    default:
+      return `[${tag}] `;
+  }
+}
+function handleMsg( msg: string ) {
+  switch ( msg ) {
+    case "connected":
+      return chalk.bgGreen.black( "connected" );
+    default:
+      return msg;
+  }
+}
+
+export function info( tag: string|null, msg: string, obj: any = null ) {
+  if ( obj )
+    return Logger.info( `${handleTag( tag )}${handleMsg( msg )}`, obj );
+  else
+    return Logger.info( `${handleTag( tag )}${handleMsg( msg )}` );
+}
+export function error( tag: string|null, msg: string, obj: any = null ) {
+  if ( obj )
+    return Logger.error( `${handleTag( tag )}${handleMsg( msg )}`, obj );
+  else
+    return Logger.error( `${handleTag( tag )}${handleMsg( msg )}` );
+}

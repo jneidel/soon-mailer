@@ -22,5 +22,6 @@ COPY --from=build $DIR/package.json .
 COPY --from=build $DIR/email-templates email-templates
 
 ENV NODE_ENV=production
+ENV FORCE_COLOR=3
 
 CMD npm run start-prod

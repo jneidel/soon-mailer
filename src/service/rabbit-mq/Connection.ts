@@ -9,6 +9,7 @@ export class Connection {
 
   constructor( connectionString = "127.0.0.1:5672" ) {
     this.connectionString = connectionString;
+    info( "rabbitmq", `connection: ${connectionString}` );
   }
 
   get connection() {
@@ -26,14 +27,14 @@ export class Connection {
     do {
       const retryInterval = this.retryIntervalGenerator.next().value;
       if ( connection !== undefined )
-        error( `RabbitMq Connection error. Retrying in ${Math.round( retryInterval )} secs` );
+        error( "rabbitmq", `connection error. Retrying in ${Math.round( retryInterval )}s` );
 
       await new Promise( resolve => setTimeout( () => resolve( true ), 1000 * retryInterval ) );
       connection = await connect().catch( err => err );
     } while ( connection instanceof Error );
 
     this._connection = connection;
-    info( "Successfully connected to rabbitmq" );
+    info( "rabbitmq", "connected" );
   }
 
   openQueue( queueName: string ) {

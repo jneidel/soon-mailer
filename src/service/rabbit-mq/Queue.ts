@@ -39,22 +39,22 @@ export class Queue {
       durable: true,
     } );
     channel.prefetch( 1 );
-    info( `Listening to rabbitmq Queue: ${queueName}` );
+    info( "rabbitmq", `listening to queue: ${queueName}` );
 
     channel.consume( queueName, async ( msg: any ) => {
       const messageContent = msg.content.toString( "utf8" );
-      info( `${queueName}: received message: ${messageContent}` );
+      info( "rabbitmq", `[${queueName}] received message: ${messageContent}` );
       try {
         const jsonContent = JSON.parse( messageContent );
 
         this.controller( jsonContent )
           .catch( err => {
-            error( "Error in handling controller:", err );
+            error( "rabbitmq", "Error in handling controller:", err );
           } ).then( () => {
             channel.ack( msg );
           } );
       } catch ( err: any ) {
-        error( "Invalid json content:", err, `\nFor message: ${messageContent}` );
+        error( "rabbitmq", `Invalid json content for message: ${messageContent}:`, err );
       }
     } );
   }

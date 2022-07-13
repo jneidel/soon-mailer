@@ -8,7 +8,7 @@ export function passwordResetController( mailer: Mailer ) {
   return async ( data: passwordResetInputType ) => {
     const validationError = passwordResetInputValidator( data );
     if ( validationError !== null ) {
-      error( `passwordReset validation error:${ validationError }\nFor input data:`, data );
+      error( "password-reset", "validation error:", validationError );
       return;
     }
 
