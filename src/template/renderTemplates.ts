@@ -10,7 +10,7 @@ const templatesNames = [
 ];
 export const renderTemplates = templatesNames.map( name => {
   const htmlPath = path.resolve( templatesDirectoryPath, `${name}.pug` );
-  const textPath = path.resolve( templatesDirectoryPath, `${name}.pug` );
+  const textPath = path.resolve( templatesDirectoryPath, `${name}.txt.pug` );
 
   return {
     [name]: {
